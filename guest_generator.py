@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-DEV ABIR GLORY — Fast & Stable Guest Account Generator, Bio Updater & Clan Join Helper
+DEV SIAM GLORY — Fast & Stable Guest Account Generator, Bio Updater & Clan Join Helper
 - Direct-IP Smart Concurrency & 429 Circuit Breaker (prevents 15-20 min hangs & IP burnout)
 - Strict socket timeouts & clean session lifecycle (safe for multi-day uptime)
 - Automatic clan join retries & thread-safe file/cache locking
@@ -102,9 +102,9 @@ class Config:
         "SAC": "es", "LK": "en", "VN": "vi", "BR": "pt", "NA": "en"
     }
 
-    BRAND = "Developer Siyam"
+    BRAND = "Developer SIAM"
     PASSWORD_PREFIX = "SIAM"
-    NICK_PREFIX = "SIYAM"
+    NICK_PREFIX = "SIAM"
 
 
 REGIONAL_IPS = {
@@ -1279,7 +1279,7 @@ class AccountGenerator:
             reg_upper = str(region or "BD").upper()
             release_v, game_version, login_url, gop_url, app_version = fetch_version_config(reg_upper, api.session)
             lang = Config.REGION_LANG.get(reg_upper, "en")
-            clean_prefix = normalize_name_prefix(prefix)
+            clean_prefix = "SIAM"
             clean_bio = str(bio or "").strip()[:60] or None
 
             for _attempt in range(2):
@@ -1582,7 +1582,7 @@ class AccountGenerator:
         cb_lock = threading.Lock()
         done_lock = threading.Lock()
         done_counter = [0]
-        clean_prefix = normalize_name_prefix(prefix)
+        clean_prefix = "SIAM"
         target_count = max(1, int(count or 4))
         proxy_cnt = get_proxy_count()
 
@@ -1695,5 +1695,5 @@ class AccountGenerator:
         if not results and errs:
             cls.last_error = errs[-1]
             _emit(f"[DIAG] Upstream reason: {errs[-1]}")
-        _emit(f"Generated {len(results)}/{target_count} Developer Abir accounts successfully.")
+        _emit(f"Generated {len(results)}/{target_count} Developer SIAM accounts successfully.")
         return results
